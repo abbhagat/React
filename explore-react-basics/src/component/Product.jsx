@@ -6,7 +6,7 @@ export const Product = ({title, price, inStock, category}) => {
       <h3>{title}</h3>
       <p>Price : ${price}</p>
       <p>In Stock : {inStock ? "Y" : "N"}</p>
-      <p>Categories : {category.join(", ")}</p>
+      <p>Categories : {category.join(",")}</p>
     </>
   )
 }
