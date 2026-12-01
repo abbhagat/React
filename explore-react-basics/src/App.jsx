@@ -8,11 +8,13 @@ import {NameList} from "./component/NameList";
 import {Alert} from "./component/Alert.jsx";
 import {SimpleCounter} from "./component/SimpleCounter.jsx";
 import {PrevSimpleCounter} from "./component/PrevSimpleCounter.jsx";
+import {Menu} from "./component/Menu";
 
 function App() {
 
   return (
     <>
+      <Menu/>
       <PrevSimpleCounter/>
       <SimpleCounter/>
       <Alert>Your changes have been saved</Alert>

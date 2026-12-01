@@ -1,15 +1,15 @@
 export const UserDetails = ({name, isOnline, hideOffline, isPremium, isNewUser, role}) => {
-  if(hideOffline && !isOnline) {
+  if (hideOffline && !isOnline) {
     return null
   }
-  let roleBadge = null;
-  if(role === 'admin') {
+  let roleBadge;
+  if (role === 'admin') {
     roleBadge = '🛡️Admin';
-  } else if(role === 'moderator') {
+  } else if (role === 'moderator') {
     roleBadge = '🛡️Moderator';
-  }else if(role === 'user') {
+  } else if (role === 'user') {
     roleBadge = '👤User';
-  }else {
+  } else {
     roleBadge = '❓Unknown Role';
   }
   return (
@@ -21,8 +21,8 @@ export const UserDetails = ({name, isOnline, hideOffline, isPremium, isNewUser, 
         {roleBadge}
       </h3>
       <span>{isOnline ? '🟢Online' : '⚪ Offline'}</span>
-      <p>{isOnline ? 'Available for chat' : 'Not Available'} </p>
-      <p>{isOnline ? <button>Start Chat</button> : <button disabled>Start Chat</button>}</p>
+         <p>{isOnline ? 'Available for chat' : 'Not Available'} </p>
+         <p>{isOnline ? <button>Start Chat</button> : <button disabled>Start Chat</button>}</p>
     </>
   )
 }
