@@ -116,12 +116,15 @@ export const HookCounter4 = () => {
 
 -------------------------------------------------------------USE EFFECT HOOK----------------------------------------------------------------------------
 11. useEffect() Hook : Takes a method name as argument and that method gets executed whenever the Components gets rendered/re-rendered.
-    
+    useEffect() is a hook that lets you perform side effects in function components. It serves the same purpose as componentDidMount, componentDidUpdate, and componentWillUnmount in React classes, but unified into a single API.
+
 		Updating the document title to the current counter value.{componentDidMount() and componentDidUpdate()}
-		
-		componentDidMount()    -> Executes only once in the component lifeCycle.
-		componentDidUpdate()   -> Executes everytime when the component gets updated.
-		componentWillUnmount() -> Clean up activity from the component when the component is removed.
+
+		These are Component Life cycle methods which are used in class based components.
+
+		1. componentDidMount()    -> Executes only once in the component lifeCycle.
+		2. componentDidUpdate()   -> Executes everytime when the component gets updated.
+		3. componentWillUnmount() -> Clean up activity from the component when the component is removed.
 		
 		useEffect(() => {
             document.title = `You clicked ${count} times`;
