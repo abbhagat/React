@@ -1,0 +1,149 @@
+																									React Tutorials
+
+npm create vite@latest
+npm install react@latest
+npm run dev
+
+React is a Java Script library used for building web and mobile interfaces.
+React has a component based architecture.
+React is declarative. Just Describe what you want the UI to look like and React takes care of building/updating the actual ui.
+React Native to build mobile applications.
+React Components are Java Script functions that returns some HTML describing what should appear on screen.
+
+1. Every React Component must return only one HTML component.
+   <>  = <React.Fragement>
+   </> = </React.Fragement>
+2. Every tag must be properly closed.
+3. Attribute names must be written in camel case. <button onClick() = () => {} />
+   class -> className , for > htmlFor , tabindex -> tabIndex
+4. You can embed javascript expression directly using {}.
+   const name = "Abhinaw";
+	 {name} -> Abhinaw
+	 {} -> Any Java Script expression can be placed inside {} that evaluates to a value.
+         Function Call, Expression or literals.
+
+Parent Components passes data to its children via props(properties).
+
+<Greeting name="Bruce" message="Good Morning"/> here name and message are props. Think of it as a Java Map.
+
+Props Destructuring -> Object Destructuring
+
+export const Welcome = ({name, message}) => {
+  return (
+    <div>
+      <h1>Hello, {name}. You have a message {message}</h1>
+    </div>
+  );
+};
+
+Prop default values which is used if the prop is missing or if we pass undefined.
+If we pass null or 0, the default value won't be used.
+
+export const Greeting = ({name="Guest", message="Hello"}) => {
+  return (
+    <>
+      <h2>{message}, {name}</h2>
+    </>
+  )
+}
+
+The Key prop goes on the outermost repeated element. This prop is used internally by the React.
+And this key prop is not passed to child or to destructured.
+
+To track Items in the list and update the UI efficiently.
+Never use array index as key while rendering list as it is antipattern.
+
+Hook allows us to use React features without having to write a class.
+
+1. Only  call Hooks at the top level.
+2. Don't call Hooks inside loop, conditions or nested functions.
+3. In StateHook -> Default Value is never used in re-render.
+4. Hook lets us write React Features without writing classes.
+5. Component -> Functional Component and Class Component.
+6. Only call Hooks from within React Functional components and not just any Regular JavaScript functions.
+
+In classes the state is always an object.
+useState is a hook that lets user add React State to a functional Components.
+useState never automatically updates and merge the object state. [Key Diff in class state and useState hook]
+useState returns an array with two elements. First element is the current value of the state and second element is a state setter function.
+If the new state Value depends on the previous state value, pass a prevState to the setter function.
+
+onChange={(e) => setName({...name, firstName: e.target.value})} => Copy everything from the field "name" and overwrite the firstName field with a diff value
+export function HookCounter() {
+    const [count, setCount] = useState(0);
+    return (
+        <div>
+            <button onClick={() => setCount(count + 1)}>Count {count}</button>
+        </div>
+    );
+}
+
+Affecting the value of Count based on its previous value
+
+<button onClick={() => setCount(prevCount => prevCount + 1)}>Incr</button>
+
+<button onClick={incrementFive}>Incr 5</button> --> Way to call a function. Note there is no () after "incrementFive"
+
+7. Always use spread operator in useState(...name,) so that the value is retained what is entered from UI.
+   setState used in class Component will merge the state whereas useState does not merge.
+	 <input type="text" value={name.firstName} onChange={e => setName({...name, firstName: e.target.value})}/>
+	 
+8.  In classes, the state is always an object.
+9.  With the useState hook, the state doesn't have to be an object.
+10. The useState hook lets you add state to functional components.
+
+export const HookCounter4 = () => {
+
+    const [items, setItems] = React.useState([]);
+
+    const addItem = () => {
+        setItems([...items, {
+            id: items.length,
+            value: Math.floor(Math.random() * 10) + 1
+        }]);
+    }
+
+    return (
+        <div>
+            <button onClick={addItem}>Add a number
+            </button>
+            <ul>
+                {items.map(item => (<li key={item.id}>{item.value}</li>))}
+            </ul>
+        </div>
+    );
+};
+
+-------------------------------------------------------------USE EFFECT HOOK----------------------------------------------------------------------------
+11. useEffect() Hook : Takes a method name as argument and that method gets executed whenever the Components gets rendered/re-rendered.
+    
+		Updating the document title to the current counter value.{componentDidMount() and componentDidUpdate()}
+		
+		componentDidMount()    -> Executes only once in the component lifeCycle.
+		componentDidUpdate()   -> Executes everytime when the component gets updated.
+		componentWillUnmount() -> Clean up activity from the component when the component is removed.
+		
+		useEffect(() => {
+            document.title = `You clicked ${count} times`;
+        }, [count]);
+		
+12.     useEffect(() => {
+        console.log('useEffect called');
+        window.addEventListener('mousemove', logMousePosition);
+        return () => {
+            console.log('Component unmounting code');
+            window.removeEventListener('mousemove', logMousePosition);
+        }
+    }, []); [] -> Tells React don't call this useEffect on every re-render just only once when the Component is mounted
+		
+13. useReducer is a hook that is used for state management. It's alternative to useState.
+    useState is built using useReducer.
+		When to use useReducer and useState ?
+		
+		reduce() executes a reducer function (provided by the user) on each element of the array, resulting in a single output.
+		
+14. useReducer returns a pair of values. [newState, dispatch] dispatch is a method.
+    useReducer(currState, action)
+		
+15. useReducer -> Local State Management
+    Share state between Comments -> Global State Management = useReducer + useContext
