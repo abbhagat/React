@@ -156,6 +156,7 @@ export const HookCounter4 = () => {
 
 
 useContext :
+
     useContext is a hook that lets you pass data through the component tree without having to pass props down manually at every level.
     useContext(Context) -> Returns the current context value for that context.
 
@@ -163,9 +164,10 @@ useContext :
 
 13. useReducer is a hook that is used for state management. It's alternative to useState.
     useState is built using useReducer.
-		When to use useReducer and useState ?
-		
-		reduce() executes a reducer function (provided by the user) on each element of the array, resulting in a single output.
+
+	When to use useReducer and useState ?
+
+	reduce() executes a reducer function (provided by the user) on each element of the array, resulting in a single output.
 		
 14. useReducer returns a pair of values. [newState, dispatch] dispatch is a method.
     useReducer(currState, action)
