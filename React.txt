@@ -118,19 +118,21 @@ export const HookCounter4 = () => {
 11. useEffect() Hook : Takes a method name as argument and that method gets executed whenever the Components gets rendered/re-rendered.
     useEffect() is a hook that lets you perform side effects in function components. It serves the same purpose as componentDidMount, componentDidUpdate, and componentWillUnmount in React classes, but unified into a single API.
 
-		Updating the document title to the current counter value.{componentDidMount() and componentDidUpdate()}
+    We can have multiple useEffect() hooks in a single component. Each one can be used for a different purpose.
 
-		These are Component Life cycle methods which are used in class based components.
+	Updating the document title to the current counter value.{componentDidMount() and componentDidUpdate()}
 
-		1. componentDidMount()    -> Executes only once in the component lifeCycle.
-		2. componentDidUpdate()   -> Executes everytime when the component gets updated.
-		3. componentWillUnmount() -> Clean up activity from the component when the component is removed.
+	These are Component Life cycle methods which are used in class based components.
 
-		// The method gets called every time when the component gets rendered.
-		useEffect(() => {
-            document.title = `You clicked ${count} times`;
-        }, [count]);
-		
+	1. componentDidMount()    -> Executes only once in the component lifeCycle.
+	2. componentDidUpdate()   -> Executes everytime when the component gets updated.
+	3. componentWillUnmount() -> Clean up activity from the component when the component is removed.
+
+	// The method gets called every time when the component gets rendered.
+	useEffect(() => {
+        document.title = `You clicked ${count} times`;
+    }, [count]);
+
 12.     useEffect(() => {
         console.log('useEffect called');
         window.addEventListener('mousemove', logMousePosition);
@@ -139,7 +141,20 @@ export const HookCounter4 = () => {
             window.removeEventListener('mousemove', logMousePosition);
         }
     }, []); [] -> Tells React don't call this useEffect on every re-render just only once when the Component is mounted
-		
+
+
+        useEffect(() => {
+        // define the function below inside the prop
+          function doSomething() {
+              console.log(someProp);
+          }
+          const interval = setInterval(() => {
+            setTimer(prevTimer => prevTimer + 1);
+          }, 1000);
+          return () => clearInterval(interval);
+        },[someProp]);
+
+
 13. useReducer is a hook that is used for state management. It's alternative to useState.
     useState is built using useReducer.
 		When to use useReducer and useState ?
