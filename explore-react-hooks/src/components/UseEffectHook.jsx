@@ -12,6 +12,7 @@ export const UseEffectHook = () => {
   const [post, setPost]       = useState({})
   const [posts, setPosts]     = useState([])
   const [id, setId]           = useState(1)
+  const [postId, setPostId]   = useState(1)
 
   const handleMouseMove = (e) => {
     console.log('Mouse Event');
@@ -67,7 +68,7 @@ export const UseEffectHook = () => {
           console.error('Error fetching post by ID:', error);
         });
     }
-  }, [id]); // Effect runs when 'id' changes
+  }, [postId]); // Effect runs when 'id' changes
 
   return (
     <>
@@ -85,7 +86,8 @@ export const UseEffectHook = () => {
 
       <p> Fetching post by ID</p>
       <input type={"text"} value={id} onChange={(e) => setId(Number(e.target.value))}/>
-      API Data By Id : {post.title}
+      <button type={"button"} onClick={() => setPostId(id)}>Fetch Post</button>
+      API Data By Id : {post.id} - {post.title}
     </>
   )
 }
