@@ -1,15 +1,25 @@
-import {UseStateHook} from "./components/UseStateHook";
-import {UseEffectHook} from "./components/UseEffectHook";
+import {UserContext} from "./components/UserContext.jsx";
+import {UseContextHook} from "./components/UseContextHook";
+import {UseEffectHook} from "./components/UseEffectHook.jsx";
+import {UseStateHook} from "./components/UseStateHook.jsx";
 
 function App() {
 
+  const user = {
+    name: "John Doe",
+    role: "Admin",
+    isLoggedIn: true
+  };
+
   return (
-    <>
-      <UseEffectHook/>
-      <br/><br/><br/>
-      <UseStateHook/>
-    </>
-  )
+    <UserContext value={user}>
+      <>
+        <UseContextHook/>
+        <UseEffectHook/>
+        <UseStateHook/>
+      </>
+    </UserContext>
+  );
 }
 
 export default App
