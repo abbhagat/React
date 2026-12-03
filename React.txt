@@ -125,7 +125,8 @@ export const HookCounter4 = () => {
 		1. componentDidMount()    -> Executes only once in the component lifeCycle.
 		2. componentDidUpdate()   -> Executes everytime when the component gets updated.
 		3. componentWillUnmount() -> Clean up activity from the component when the component is removed.
-		
+
+		// The method gets called every time when the component gets rendered.
 		useEffect(() => {
             document.title = `You clicked ${count} times`;
         }, [count]);
