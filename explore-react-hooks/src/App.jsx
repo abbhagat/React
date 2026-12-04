@@ -5,6 +5,8 @@ import {UseStateHook} from "./components/UseStateHook.jsx";
 import {UserReducerHook} from "./components/UserReducerHook";
 import {UserReducerHook_Global} from "./components/UserReducerHook_Global.jsx";
 import {UseCallBackHook} from "./components/UseCallBackHook.jsx";
+import {UseMemoHook} from "./components/UseMemoHook";
+import {UseRefHook} from "./components/UseRefHook";
 
 function App() {
 
@@ -17,12 +19,14 @@ function App() {
   return (
     <UserContext value={user}>
       <>
-        <UseCallBackHook/>
+        <UseRefHook/>
+        {/*<UseMemoHook/>*/}
+        {/*<UseCallBackHook/>*/}
         {/*<UserReducerHook_Global/>*/}
-        <UserReducerHook/>
-        <UseContextHook/>
-        <UseEffectHook/>
-        <UseStateHook/>
+        {/*<UserReducerHook/>*/}
+        {/*<UseContextHook/>*/}
+        {/*<UseEffectHook/>*/}
+        {/*<UseStateHook/>*/}
       </>
     </UserContext>
   );

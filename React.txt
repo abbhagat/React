@@ -175,3 +175,23 @@ useContext :
 15. useReducer -> Local  State Management within the Component
                   Global State Management = useReducer + useContext -> Share state between Components
 
+16. useCallback is a hook that returns a memoized callback function that only changes if one of the dependencies has changed.
+    It is used to optimize performance by preventing unnecessary re-creations of functions on every render.
+
+    const memoizedCallback = useCallback(
+      () => {
+        doSomething(a, b);
+      },
+      [a, b],
+    );
+
+    It is useful when passing callbacks to optimized child components that rely on reference equality to prevent unnecessary renders.
+
+17. useMemo is a hook that returns a memoized value that only changes if one of the dependencies has changed.
+    It is used to optimize performance by preventing expensive calculations on every render.
+
+    const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
+
+    It is useful when you have a computationally expensive function that you want to avoid re-running on every render unless its dependencies change.
+
+18. useRef is a hook that returns a mutable ref object whose current property is initialized to the passed argument (initialValue). The returned object will persist for the full lifetime of the component.
