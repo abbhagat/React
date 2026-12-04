@@ -168,9 +168,10 @@ useContext :
 	When to use useReducer and useState ?
 
 	reduce() executes a reducer function (provided by the user) on each element of the array, resulting in a single output.
-		
+
 14. useReducer returns a pair of values. [newState, dispatch] dispatch is a method.
     useReducer(currState, action)
 		
-15. useReducer -> Local State Management
-    Share state between Comments -> Global State Management = useReducer + useContext
+15. useReducer -> Local  State Management within the Component
+                  Global State Management = useReducer + useContext -> Share state between Components
+

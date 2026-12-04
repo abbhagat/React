@@ -41,7 +41,7 @@ export const UserReducerHook = () => {
 
   const [count, dispatch]   = useReducer(reducer, initialState);  // count is the current state, dispatch is a function to send actions to the reducer
                                                                  // count is the entire state, not just a part of it. The reducer function will return the new state based on the action dispatched.
-
+  const [count3, dispatch3] = useReducer(reducer, initialState);
   const [count2, dispatch2] = useReducer(reducer2, initialState2);
 
   return (
@@ -50,6 +50,11 @@ export const UserReducerHook = () => {
       <button onClick={() => dispatch('incr')}>Incr</button>
       <button onClick={() => dispatch('decr')}>Decr</button>
       <button onClick={() => dispatch('reset')}>Reset</button>
+      <br/><br/>
+      <h2>useReducerHook  - Count3 : {count3}</h2>
+      <button onClick={() => dispatch3('incr')}>Incr</button>
+      <button onClick={() => dispatch3('decr')}>Decr</button>
+      <button onClick={() => dispatch3('reset')}>Reset</button>
       <br/><br/>
       <h2>useReducerHook with Object State</h2>
       First  Counter : {count2.firstCounter}

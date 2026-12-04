@@ -3,6 +3,7 @@ import {UseContextHook} from "./components/UseContextHook";
 import {UseEffectHook} from "./components/UseEffectHook.jsx";
 import {UseStateHook} from "./components/UseStateHook.jsx";
 import {UserReducerHook} from "./components/UserReducerHook";
+import {UserReducerHook_Global} from "./components/UserReducerHook_Global.jsx";
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
   return (
     <UserContext value={user}>
       <>
+        <UserReducerHook_Global/>
         <UserReducerHook/>
         <UseContextHook/>
         <UseEffectHook/>
