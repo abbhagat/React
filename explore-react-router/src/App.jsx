@@ -1,7 +1,7 @@
+import React from "react";
 import './App.css'
 import {Route, Routes} from "react-router-dom";
 import {Home} from "./components/Home.jsx";
-import {About} from "./components/About.jsx";
 import {NavBar} from "./components/NavBar";
 import {OrderSummary} from "./components/OrderSummary.jsx";
 import {NoMatch} from "./components/NoMatch.jsx";
@@ -11,6 +11,7 @@ import {NewProducts} from "./components/NewProducts.jsx";
 import {Users} from "./components/Users";
 import {UserDetails} from "./components/UserDetails.jsx";
 import {Admin} from "./components/Admin";
+const About = React.lazy(() => import("./components/About.jsx"));
 
 function App() {
 
@@ -19,7 +20,11 @@ function App() {
       <NavBar/>
       <Routes>
         <Route path="/" element={<Home/>} />
-        <Route path="about" element={<About/>} />
+        <Route path="about" element={
+          <React.Suspense fallback="Loading...">
+          <About/>
+          </React.Suspense>
+        } />
         <Route path="order-summary" element={<OrderSummary/>} />
         <Route path="products" element={<Products/>}>
           <Route index element={<FeaturedProducts/>} />
