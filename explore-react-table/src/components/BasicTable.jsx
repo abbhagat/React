@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {flexRender, getCoreRowModel, getSortedRowModel, getFilteredRowModel, useReactTable } from '@tanstack/react-table';
+import {flexRender, getCoreRowModel, getSortedRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from '@tanstack/react-table';
 import {COLUMNS} from './columns.js';
 import MOCK_DATA from './MOCK_DATA.json';
 import './BasicTable.css';
@@ -13,6 +13,12 @@ export const BasicTable = () => {
   const [globalFilter, setGlobalFilter]   = useState('');
   const [columnFilters, setColumnFilters] = useState([]);
   const debouncedFilter                   = useDebounce(globalFilter, 1000);
+  const [pagination, setPagination]       = useState({
+                                                                      pageIndex: 0,
+                                                                      pageSize: 10
+                                                                    });
+
+  const [pageNumber, setPageNumber] = useState('1');
 
   const tableInstance = useReactTable({
     columns,
@@ -20,14 +26,17 @@ export const BasicTable = () => {
     state: {
       sorting,
       globalFilter: debouncedFilter,
-      columnFilters
+      columnFilters,
+      pagination
     },
     onSortingChange: setSorting,
     onGlobalFilterChange: setGlobalFilter,
     onColumnFiltersChange: setColumnFilters,
+    onPaginationChange: setPagination,
     getSortedRowModel: getSortedRowModel(),
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel()
   });
 
   return (
@@ -129,6 +138,30 @@ export const BasicTable = () => {
           }
           </tfoot>
         </table>
+
+        <div className="pagination">
+
+          <button onClick={() => tableInstance.previousPage()} disabled={!tableInstance.getCanPreviousPage()}>Previous</button>
+          <span>
+            Page {tableInstance.getState().pagination.pageIndex + 1} {' '}of{' '} {tableInstance.getPageCount()}
+          </span>
+
+          <button onClick={() => tableInstance.nextPage()} disabled={!tableInstance.getCanNextPage()}>Next</button>
+
+          <div className="page-navigation">
+            <input type="number" min="1" max={tableInstance.getPageCount()} value={pageNumber} onChange={e => setPageNumber(e.target.value)} placeholder="Page number"/>
+            <button onClick={() => {
+                                     const page = Number(pageNumber);
+                                     if (Number.isInteger(page) && page >= 1 && page <= tableInstance.getPageCount()) {
+                                       tableInstance.setPageIndex(page - 1);
+                                     }
+                                  }
+                            }
+            >
+            Go
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );
