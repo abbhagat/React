@@ -1,4 +1,5 @@
 import {NavLink} from "react-router-dom";
+import {useAuth} from "./Auth.jsx";
 
 export const NavBar = () => {
 
@@ -10,6 +11,8 @@ export const NavBar = () => {
     }
   }
 
+  const auth = useAuth();
+
   return (
     <>
       <nav>
@@ -17,7 +20,11 @@ export const NavBar = () => {
         <NavLink style={navLinkStyles} to="/about">About</NavLink>
         <NavLink style={navLinkStyles} to="/products">Products</NavLink>
         <NavLink style={navLinkStyles} to="/users">Users</NavLink>
+        <NavLink style={navLinkStyles} to="/profile">Profile</NavLink>
       </nav>
+      {
+        auth.user ? (<button onClick={auth.logout}>Logout</button>) : (<NavLink style={navLinkStyles} to="/login">Login</NavLink>)
+      }
     </>
   )
 }

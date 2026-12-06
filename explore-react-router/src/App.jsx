@@ -11,12 +11,16 @@ import {NewProducts} from "./components/NewProducts.jsx";
 import {Users} from "./components/Users";
 import {UserDetails} from "./components/UserDetails.jsx";
 import {Admin} from "./components/Admin";
+import {Profile} from "./components/Profile";
+import {AuthProvider} from "./components/Auth";
+import {Login} from "./components/Login";
 const About = React.lazy(() => import("./components/About.jsx"));
 
 function App() {
 
   return (
     <>
+      <AuthProvider>
       <NavBar/>
       <Routes>
         <Route path="/" element={<Home/>} />
@@ -35,8 +39,11 @@ function App() {
         <Route path=":userId" element={<UserDetails/>} />
         <Route path="admin" element={<Admin/>} />
         </Route>
+        <Route path="profile" element={<Profile/>} />
+        <Route path="login" element={<Login/>} />
         <Route path="*" element={<NoMatch/>} />
       </Routes>
+      </AuthProvider>
     </>
   )
 }
