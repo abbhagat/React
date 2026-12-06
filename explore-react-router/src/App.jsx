@@ -3,6 +3,11 @@ import {Route, Routes} from "react-router-dom";
 import {Home} from "./components/Home.jsx";
 import {About} from "./components/About.jsx";
 import {NavBar} from "./components/NavBar";
+import {OrderSummary} from "./components/OrderSummary.jsx";
+import {NoMatch} from "./components/NoMatch.jsx";
+import {Products} from "./components/Products";
+import {FeaturedProducts} from "./components/FeaturedProducts.jsx";
+import {NewProducts} from "./components/NewProducts.jsx";
 
 function App() {
 
@@ -12,6 +17,12 @@ function App() {
       <Routes>
         <Route path="/" element={<Home/>} />
         <Route path="about" element={<About/>} />
+        <Route path="order-summary" element={<OrderSummary/>} />
+        <Route path="products" element={<Products/>}>
+          <Route path="featured" element={<FeaturedProducts/>} />
+          <Route path="new" element={<NewProducts/>} />
+        </Route>
+        <Route path="*" element={<NoMatch/>} />
       </Routes>
     </>
   )
