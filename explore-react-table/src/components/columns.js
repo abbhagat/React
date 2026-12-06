@@ -1,8 +1,12 @@
+import {formatDate} from "date-fns/format";
+
 export const COLUMNS = [
   {
     accessorKey: 'id',
     header: 'Id',
     footer: 'Id',
+    filterFn: 'includesString',
+    enableColumnFilter: false
   },
   {
     accessorKey: 'first_name',
@@ -18,6 +22,7 @@ export const COLUMNS = [
     accessorKey: 'date_of_birth',
     header: 'Date of Birth',
     footer: 'Date of Birth',
+    cell: val => formatDate(new Date(val.getValue()), 'dd/MM/yyyy'),
   },
   {
     accessorKey: 'country',

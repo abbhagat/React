@@ -117,3 +117,34 @@ thead th.sortable:hover {
 thead th.sortable:active {
     background-color: #16304f;
 }
+
+
+.global-filter {
+    width: 300px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.global-filter:focus {
+    border-color: #1e3a5f;
+}
+
+
+
+.column-filter {
+    width: 90%;
+    padding: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.column-filter:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
