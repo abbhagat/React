@@ -100,3 +100,20 @@ tbody tr:last-child {
         padding: 12px;
     }
 }
+
+
+/* Sortable column headers */
+thead th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+thead th.sortable:hover {
+    background-color: #2d527d;
+}
+
+/* Sorting indicator */
+thead th.sortable:active {
+    background-color: #16304f;
+}

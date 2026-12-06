@@ -1,5 +1,5 @@
-import React, {useMemo} from 'react';
-import {flexRender, getCoreRowModel, useReactTable} from '@tanstack/react-table';
+import React, {useMemo, useState} from 'react';
+import {flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
 import {COLUMNS} from './columns.js';
 import MOCK_DATA from './MOCK_DATA.json';
 import './BasicTable.css';
@@ -8,10 +8,16 @@ export const BasicTable = () => {
 
   const columns = useMemo(() => COLUMNS,   []);
   const data    = useMemo(() => MOCK_DATA, []);
+  const [sorting, setSorting] = useState([]);
 
   const tableInstance = useReactTable({
     columns,
     data,
+    state: {
+      sorting
+    },
+    onSortingChange: setSorting,
+    getSortedRowModel: getSortedRowModel(),
     getCoreRowModel: getCoreRowModel()
   });
 
@@ -28,9 +34,18 @@ export const BasicTable = () => {
                                                    {
                                                      headerGroup.headers
                                                                 .map((header) => (
-                                                                                <th key={header.id}>
+                                                                    <th key={header.id}
+                                                                        onClick={header.column.getToggleSortingHandler()}
+                                                                        className={header.column.getCanSort() ? 'sortable' : ''}
+                                                                    >
                                                                                   {
                                                                                     flexRender(header.column.columnDef.header, header.getContext())
+                                                                                  }
+                                                                                  {
+                                                                                    {
+                                                                                      asc:  '🔼',
+                                                                                      desc: '🔽'
+                                                                                    }[header.column.getIsSorted()] ?? null
                                                                                   }
                                                                                 </th>
                                                                               )
