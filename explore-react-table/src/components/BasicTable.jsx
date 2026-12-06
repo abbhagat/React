@@ -21,20 +21,25 @@ export const BasicTable = () => {
         <table>
 
           <thead>
-          {tableInstance.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id}>
-              {
-                headerGroup.headers.map((header) => (
-                                           <th key={header.id}>
-                                             {
-                                               flexRender(header.column.columnDef.header, header.getContext())
-                                             }
-                                           </th>
-                                         )
-                                       )
-              }
-            </tr>
-          ))}
+          {
+            tableInstance.getHeaderGroups()
+                         .map((headerGroup) => (
+                                                 <tr key={headerGroup.id}>
+                                                   {
+                                                     headerGroup.headers
+                                                                .map((header) => (
+                                                                                <th key={header.id}>
+                                                                                  {
+                                                                                    flexRender(header.column.columnDef.header, header.getContext())
+                                                                                  }
+                                                                                </th>
+                                                                              )
+                                                                            )
+                                                   }
+                                                 </tr>
+                                                )
+                                              )
+          }
           </thead>
 
           <tbody>
@@ -43,7 +48,8 @@ export const BasicTable = () => {
                         .map((row) => (
                               <tr key={row.id}>
                                 {
-                                  row.getVisibleCells().map((cell) => (
+                                  row.getVisibleCells()
+                                     .map((cell) => (
                                                                <td key={cell.id}>
                                                                  {
                                                                    flexRender(cell.column.columnDef.cell, cell.getContext())
@@ -63,7 +69,8 @@ export const BasicTable = () => {
                          .map(footerGroup => (
                                  <tr key={footerGroup.id}>
                                    {
-                                     footerGroup.headers.map(header => (
+                                     footerGroup.headers
+                                                .map(header => (
                                                                <td key={header.id}>
                                                                  {
                                                                    flexRender(header.column.columnDef.footer, header.getContext())
