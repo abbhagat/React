@@ -3,6 +3,7 @@ import {flexRender, getCoreRowModel, getSortedRowModel, getFilteredRowModel, use
 import {COLUMNS} from './columns.js';
 import MOCK_DATA from './MOCK_DATA.json';
 import './BasicTable.css';
+import { useDebounce } from './useDebounce';
 
 export const BasicTable = () => {
 
@@ -11,13 +12,14 @@ export const BasicTable = () => {
   const [sorting, setSorting]             = useState([]);
   const [globalFilter, setGlobalFilter]   = useState('');
   const [columnFilters, setColumnFilters] = useState([]);
+  const debouncedFilter                   = useDebounce(globalFilter, 1000);
 
   const tableInstance = useReactTable({
     columns,
     data,
     state: {
       sorting,
-      globalFilter,
+      globalFilter: debouncedFilter,
       columnFilters
     },
     onSortingChange: setSorting,
