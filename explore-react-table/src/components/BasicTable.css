@@ -1,0 +1,89 @@
+
+/* Table container */
+.table-container {
+    width: 90%;
+    margin: 40px auto;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    text-align: left;
+}
+
+/* Table header */
+thead {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+thead th {
+    padding: 16px 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Table rows */
+tbody tr {
+    border-bottom: 1px solid #eeeeee;
+    transition: background-color 0.2s ease;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+    background-color: #f5f8fc;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Hover effect */
+tbody tr:hover {
+    background-color: #e3efff;
+    cursor: pointer;
+}
+
+/* Table cells */
+tbody td {
+    padding: 14px 20px;
+    white-space: nowrap;
+}
+
+/* First column */
+tbody td:first-child {
+    font-weight: 600;
+    color: #1e3a5f;
+}
+
+/* Last row border */
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .table-container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 12px;
+    }
+}
