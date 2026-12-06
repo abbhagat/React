@@ -1,5 +1,13 @@
 import React, {useMemo, useState} from 'react';
-import {flexRender, getCoreRowModel, getSortedRowModel, getFilteredRowModel, getPaginationRowModel, useReactTable } from '@tanstack/react-table';
+import {
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  useReactTable,
+  createColumnHelper
+} from '@tanstack/react-table';
 import {COLUMNS} from './columns.js';
 import MOCK_DATA from './MOCK_DATA.json';
 import './BasicTable.css';
@@ -7,7 +15,6 @@ import { useDebounce } from './useDebounce';
 
 export const BasicTable = () => {
 
-  const columns                           = useMemo(() => COLUMNS,   []);
   const data                              = useMemo(() => MOCK_DATA, []);
   const [sorting, setSorting]             = useState([]);
   const [globalFilter, setGlobalFilter]   = useState('');
@@ -18,7 +25,37 @@ export const BasicTable = () => {
                                                                       pageSize: 10
                                                                     });
 
-  const [pageNumber, setPageNumber] = useState('1');
+  const [pageNumber, setPageNumber]       = useState('1');
+  const [rowSelection, setRowSelection]   = useState({});
+  const columnHelper                      = createColumnHelper();
+
+  const selectionColumn = columnHelper.display({
+    id: 'select',
+
+    header: ({ table }) => (
+      <input
+        type="checkbox"
+        checked={table.getIsAllPageRowsSelected()}
+        ref={el => {
+          if (el) {
+            el.indeterminate = table.getIsSomePageRowsSelected();
+          }
+        }}
+        onChange={table.getToggleAllPageRowsSelectedHandler()}
+      />
+    ),
+
+    cell: ({ row }) => (
+      <input
+        type="checkbox"
+        checked={row.getIsSelected()}
+        disabled={!row.getCanSelect()}
+        onChange={row.getToggleSelectedHandler()}
+      />
+    )
+  });
+
+  const columns                           = useMemo(() => [selectionColumn, ...COLUMNS],[]);
 
   const tableInstance = useReactTable({
     columns,
@@ -27,12 +64,16 @@ export const BasicTable = () => {
       sorting,
       globalFilter: debouncedFilter,
       columnFilters,
-      pagination
+      pagination,
+      rowSelection
     },
     onSortingChange: setSorting,
     onGlobalFilterChange: setGlobalFilter,
     onColumnFiltersChange: setColumnFilters,
     onPaginationChange: setPagination,
+    onRowSelectionChange: setRowSelection,
+    enableRowSelection: true,
+    getRowId: row => String(row.id),
     getSortedRowModel: getSortedRowModel(),
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -139,6 +180,16 @@ export const BasicTable = () => {
           </tfoot>
         </table>
 
+        {/*Setting the page size for pagination*/}
+        <div className="page-size">
+          <label>Rows per page: </label>
+          <select value={tableInstance.getState().pagination.pageSize} onChange={e => tableInstance.setPageSize(Number(e.target.value))}>
+            {
+              [5, 10, 20, 50, 100].map(size => (<option key={size} value={size}> {size}</option>))
+            }
+          </select>
+        </div>
+        {/*Pagination logic being below*/}
         <div className="pagination">
 
           <button onClick={() => tableInstance.previousPage()} disabled={!tableInstance.getCanPreviousPage()}>Previous</button>
