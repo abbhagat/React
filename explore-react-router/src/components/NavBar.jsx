@@ -16,6 +16,7 @@ export const NavBar = () => {
         <NavLink style={navLinkStyles} to="/">Home</NavLink>
         <NavLink style={navLinkStyles} to="/about">About</NavLink>
         <NavLink style={navLinkStyles} to="/products">Products</NavLink>
+        <NavLink style={navLinkStyles} to="/users">Users</NavLink>
       </nav>
     </>
   )
