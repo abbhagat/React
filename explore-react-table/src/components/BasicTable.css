@@ -33,6 +33,19 @@ thead th {
     white-space: nowrap;
 }
 
+/* Table footer */
+tfoot {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tfoot td {
+    padding: 16px 20px;
+    border-top: 2px solid #d5e0ed;
+    white-space: nowrap;
+}
+
 /* Table rows */
 tbody tr {
     border-bottom: 1px solid #eeeeee;
