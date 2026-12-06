@@ -194,4 +194,12 @@ useContext :
 
     It is useful when you have a computationally expensive function that you want to avoid re-running on every render unless its dependencies change.
 
-18. useRef is a hook that returns a mutable ref object whose current property is initialized to the passed argument (initialValue). The returned object will persist for the full lifetime of the component.
+18. useRef is a hook that returns a mutable ref object whose current property is initialized to the passed argument (initialValue).
+    The returned object will persist for the full lifetime of the component.
+
+    It is commonly used to access and interact with DOM elements directly, or to persist values across renders without causing re-renders.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+                                                                React Router
+
