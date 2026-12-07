@@ -299,3 +299,47 @@ Middleware
                .catch(error => dispatch({ type: 'FETCH_DATA_FAILURE', payload: error }));
        };
    };
+
+Sync Actions
+
+As soon as you dispatch an action, the reducer is called and the state is updated synchronously.
+This means that the state change happens immediately after the action is dispatched.
+
+Asynchronous Actions
+
+Fetching data from an API or performing any asynchronous operation requires a different approach.
+In Redux, you can handle asynchronous actions using middleware like redux-thunk or redux-saga.
+
+state {
+    loading: true, // Displays a loading spinner while the data is being fetched
+    data: [],     // Holds the fetched data [list of users]
+    error: ''    // Holds any error message if the fetch fails
+}
+
+
+Actions
+
+   const FETCH_USERS_REQUEST = 'FETCH_USERS_REQUEST'
+   const FETCH_USERS_SUCCESS = 'FETCH_USERS_SUCCESS'
+   const FETCH_USERS_FAILURE = 'FETCH_USERS_FAILURE'
+
+   const fetchUsersRequest = () => {
+       return {
+           loading: true
+       }
+   }
+
+   const fetchUsersSuccess = (users) => {
+       return {
+           loading: false,
+              data: users,
+       }
+   }
+
+   const fetchUsersFailure = (error) => {
+       return {
+              loading: false,
+               error: error
+       }
+   }
+
