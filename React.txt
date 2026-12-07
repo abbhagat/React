@@ -250,3 +250,52 @@ Three principles of Redux:
        }
    }
 
+Actions :-
+
+   Actions are payloads of information that send data from your application to your redux store.
+   They are the only source of information for the store.
+   You send them to the store using store.dispatch().
+
+   Action is a plain JavaScript object that has a type property. The type property is usually defined as a string constant.
+
+   const BUY_CAKE = 'BUY_CAKE'
+
+   const buyCake = () => {
+       return {
+           type: BUY_CAKE
+       }
+   }
+
+Redux Store
+
+   The store is the object that brings actions and reducers together. The store has the following responsibilities:
+
+   1. Holds application state;
+   2. Allows access to state via getState();
+   3. Allows state to be updated via dispatch(action);
+   4. Registers listeners via subscribe(listener);
+   5. Handles unregistering of listeners via the function returned by subscribe(listener).
+
+   A store is not a class, it is just an object with a few methods on it.
+
+   const store = createStore(reducer)
+
+Middleware
+
+   Middleware is a way to extend Redux with custom functionality. It provides a third-party extension point between dispatching an action, and the moment it reaches the reducer.
+
+   Middleware can be used for logging, crash reporting, performing asynchronous tasks, routing, and more.
+
+   The most common middleware used in Redux applications is redux-thunk, which allows you to write action creators that return a function instead of an action. This function can then perform asynchronous operations and dispatch actions based on the results.
+
+   Example of using redux-thunk:
+
+   const fetchData = () => {
+       return (dispatch) => {
+           dispatch({ type: 'FETCH_DATA_REQUEST' });
+           fetch('https://api.example.com/data')
+               .then(response => response.json())
+               .then(data => dispatch({ type: 'FETCH_DATA_SUCCESS', payload: data }))
+               .catch(error => dispatch({ type: 'FETCH_DATA_FAILURE', payload: error }));
+       };
+   };
