@@ -201,5 +201,52 @@ useContext :
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 
-                                                                React Router
+                                                         React Router
+
+
+
+-------------------------------------------------------------REDUX----------------------------------------------------------------------------
+
+1. STORE   - A store that holds the whole state of the application. The only way to change the state inside it is to dispatch an action on it.
+2. ACTION  - An action is a plain JavaScript object that describes what happened. It must have a type property that indicates the type of action being performed.
+3. REDUCER - Reducers specify how the application's state changes in response to actions sent to the store.
+             Remember that actions only describe what happened, but don't describe how the application's state changes.
+
+Three principles of Redux:
+
+1. The state of the whole application is stored in an object tree within a single store.
+
+    Cake Shop
+    {
+       numberOfCakes: 10
+    }
+
+2. The only way to change the state is to emit an action, an object describing what happened.
+   If you want to buy a cake, you emit an action like this:
+
+      {
+         type: 'BUY_CAKE'
+      }
+
+   Here I tell redux that I want to buy a cake. But I don't tell it how to do it. I just tell it what happened.
+   Not allowed to mutate the state directly. You can only dispatch an action to change the state.
+
+3. To specify how the state tree is transformed by actions, you write pure reducers.
+
+   Pure Reducers are just pure functions that take the previous state and an action, and return the next state.
+   They are called "pure" because they do not modify the previous state, but instead return a new state object.
+
+   Reducer is the ShopKeeper in Cake Shop.
+
+   const reducer = (state = initialState, action) => {
+       switch (action.type) {
+           case 'BUY_CAKE':
+               return {
+                   ...state,
+                   numberOfCakes: state.numberOfCakes - 1
+               }
+           default:
+               return state
+       }
+   }
 
