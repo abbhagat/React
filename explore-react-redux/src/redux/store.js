@@ -1,4 +1,4 @@
 import {createStore} from "redux";
-import {cakeReducer} from "./cakes/cakeReducer.js";
+import {rootReducer} from "./rootReducer.js";
 
-export const store = createStore(cakeReducer);
+export const store = createStore(rootReducer);

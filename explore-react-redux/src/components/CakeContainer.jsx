@@ -3,9 +3,9 @@ import { buyCake } from '../redux/cakes/cakeActions.js';
 
 export const CakeContainer = () => {
 
-  const numOfCakes = useSelector((state) => state.numOfCakes);
+  const numOfCakes = useSelector((state) => state.cake.numOfCakes);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch();  // returns a reference to the dispatch function from the Redux store. You can use it to dispatch actions as needed.
 
   return (
     <>
