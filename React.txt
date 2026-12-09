@@ -343,3 +343,30 @@ Actions
        }
    }
 
+export default connect(mapStateToProps, mapDispatchToProps) (CakeContainer)
+
+connect ->
+
+   connect is a function provided by the react-redux library that connects a React component to the Redux store.
+   It allows the component to access the state and dispatch actions.
+
+   The connect function takes two arguments:
+
+   1. mapStateToProps:    A function that maps the state from the Redux store to the props of the component.
+   2. mapDispatchToProps: A function that maps dispatch actions to the props of the component.
+
+   Example:
+
+   const mapStateToProps = (state) => {
+       return {
+           numberOfCakes: state.numberOfCakes
+       }
+   }
+
+   const mapDispatchToProps = (dispatch) => {
+       return {
+           buyCake: () => dispatch(buyCake())
+       }
+   }
+
+   export default connect(mapStateToProps, mapDispatchToProps)(CakeContainer)
