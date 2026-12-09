@@ -4,6 +4,8 @@ npm create vite@latest
 npm install react@latest
 npm run dev
 
+npm install @reduxjs/toolkit react-redux
+
 React is a Java Script library used for building web and mobile interfaces.
 React has a component based architecture.
 React is declarative. Just Describe what you want the UI to look like and React takes care of building/updating the actual ui.
