@@ -372,3 +372,16 @@ connect ->
    }
 
    export default connect(mapStateToProps, mapDispatchToProps)(CakeContainer)
+
+
+---------------------------------------------------React Formik--------------------------------------------
+
+Formik is a small library that helps us to deal with forms in React.
+
+1. Manage the form data.
+2. Form Submission
+3. Form validation and displaying error message.
+
+It helps to deal with forms in scalable, performant and easy way.
+
+
