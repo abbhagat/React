@@ -1,10 +1,8 @@
 import React from "react";
-import {useFormik} from "formik";
+import {Formik, Form, Field, ErrorMessage} from "formik";
 import * as Yup from 'yup';
 
 export const YouTubeForm = () => {
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const validationSchema = Yup.object({
     name:    Yup.string().required("Required"),
@@ -22,68 +20,32 @@ export const YouTubeForm = () => {
     console.log('Form Data', values)
   }
 
-  const validate = values => {
-    let errors = {}
-    if (!values.name) {
-      errors.name = 'Required'
-    }
-    if (!values.email) {
-      errors.email = 'Required'
-    } else if (!emailRegex.test(values.email.trim())) {
-      errors.email = 'Invalid Email Format'
-    }
-    if (!values.channel) {
-      errors.channel = 'Required'
-    }
-    return errors;
-  }
-
-  const formik = useFormik({
-    initialValues,
-    onSubmit,
-    validationSchema
-    // validate
-  });
-
-  // console.log('Form Values', formik.errors);
-  console.log('Visited Fields', formik.touched);
-
   return (
+    <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
     <div className="container">
       <div className="form-container">
         <h2>YouTube Form</h2>
-        <form onSubmit={formik.handleSubmit}>
+        <Form>
           <div className="form-group">
 
             <label htmlFor="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter name"
-                   onChange={formik.handleChange}
-                   onBlur={formik.handleBlur}
-                   value={formik.values.name}>
-            </input>
-            {formik.touched.name && formik.errors.name ? <div className={'error'}>{formik.errors.name}</div> : null}
+            <Field type="text" id="name" name="name" placeholder="Enter name"/>
+            <ErrorMessage name={'name'}/>
 
             <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Enter email"
-                   onChange={formik.handleChange}
-                   onBlur={formik.handleBlur}
-                   value={formik.values.email}>
-            </input>
-            {formik.touched.email && formik.errors.email ? <div className={'error'}>{formik.errors.email}</div> : null}
+            <Field type="email" id="email" name="email" placeholder="Enter email"/>
+            <ErrorMessage name={'email'}/>
 
             <label htmlFor="channel">Channel</label>
-            <input type="text" id="channel" name="channel" placeholder="Enter channel"
-                   onChange={formik.handleChange}
-                   onBlur={formik.handleBlur}
-                   value={formik.values.channel}>
-            </input>
-            {formik.touched.channel && formik.errors.channel ? <div className={'error'}>{formik.errors.channel}</div> : null}
+            <Field type="text" id="channel" name="channel" placeholder="Enter channel"/>
+            <ErrorMessage name={'channel'}/>
 
           </div>
           <button type="submit">Submit</button>
-        </form>
+        </Form>
 
       </div>
     </div>
+    </Formik>
   );
 };
