@@ -13,7 +13,9 @@ export const YouTubeForm = () => {
   const initialValues = {
     name: '',
     email: '',
-    channel: ''
+    channel: '',
+    comments: '',
+    address: ''
   };
 
   const onSubmit = (values) => {
@@ -39,6 +41,27 @@ export const YouTubeForm = () => {
             <label htmlFor="channel">Channel</label>
             <Field type="text" id="channel" name="channel" placeholder="Enter channel"/>
             <ErrorMessage name={'channel'}/>
+
+            <label htmlFor="comments">Comments</label>
+            <Field as="textarea" id="comments" name="comments" placeholder="Enter comments"/>
+            <ErrorMessage name={'comments'}/>
+
+            <label htmlFor="address">Address</label>
+            <Field name="address">
+              {
+                (props) => {
+                  const {field, form, meta} = props;
+                  console.log('Render props', props);
+                  return (
+                    <div>
+                      <input type="text" id = 'address' {...field}/>
+                      {meta.touched && meta.error ? <div>{meta.error}</div> : null}
+                    </div>
+                  )
+                }
+              }
+            </Field>
+            <ErrorMessage name={'address'}/>
 
           </div>
           <button type="submit">Submit</button>
