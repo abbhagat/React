@@ -1,5 +1,5 @@
 import React from "react";
-import {Formik, Form, Field, ErrorMessage} from "formik";
+import {Formik, Form, Field, ErrorMessage, FieldArray} from "formik";
 import * as Yup from 'yup';
 import {TextError} from "./TextError.jsx";
 
@@ -21,7 +21,8 @@ export const YouTubeForm = () => {
       facebook: '',
       twitter: ''
     },
-    phoneNumbers: ['', '']
+    phoneNumbers: ['', ''],
+    phNumbers: ['']
   };
 
   const onSubmit = (values) => {
@@ -88,6 +89,29 @@ export const YouTubeForm = () => {
             <label htmlFor="secondaryPh">Secondary Phone Number</label>
             <Field type="text" id="secondaryPh" name="phoneNumbers[1]" placeholder="Enter Secondary Phone"/>
             <ErrorMessage name={'secondaryPh'}/>
+
+            <label htmlFor="phNumbers">List of Phone Numbers</label>
+            <FieldArray name="phNumbers">
+              {
+                (fieldArrayRenderProps) => {
+                  console.log('fieldArrayRenderProps', fieldArrayRenderProps);
+                  const {push, remove, form} = fieldArrayRenderProps;
+                  const {values} = form;
+                  const {phNumbers} = values;
+                  return <div> {
+                      phNumbers.map((phNumber, index) => (
+                        <div key={index}>
+                          <Field name = {`phNumbers[${index}]`}/>
+                          {index > 0 && <button type='button' onClick={() => remove(index)}>-</button>}
+                          <button type='button' onClick={() => push('')}>+</button>
+                        </div>
+                      ))
+                    }
+                  </div>
+                }
+              }
+            </FieldArray>
+            <ErrorMessage name={'phNumbers'}/>
 
           </div>
           <button type="submit">Submit</button>
