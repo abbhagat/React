@@ -1,6 +1,7 @@
 import React from "react";
 import {Formik, Form, Field, ErrorMessage} from "formik";
 import * as Yup from 'yup';
+import {TextError} from "./TextError.jsx";
 
 export const YouTubeForm = () => {
 
@@ -15,7 +16,12 @@ export const YouTubeForm = () => {
     email: '',
     channel: '',
     comments: '',
-    address: ''
+    address: '',
+    social: {
+      facebook: '',
+      twitter: ''
+    },
+    phoneNumbers: ['', '']
   };
 
   const onSubmit = (values) => {
@@ -26,17 +32,22 @@ export const YouTubeForm = () => {
     <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
     <div className="container">
       <div className="form-container">
-        <h2>YouTube Form</h2>
+        <h4><center>YouTube Form</center></h4>
         <Form>
           <div className="form-group">
 
             <label htmlFor="name">Name</label>
             <Field type="text" id="name" name="name" placeholder="Enter name"/>
-            <ErrorMessage name={'name'}/>
+            <ErrorMessage name='name' component={TextError}/>
 
             <label htmlFor="email">Email</label>
             <Field type="email" id="email" name="email" placeholder="Enter email"/>
-            <ErrorMessage name={'email'}/>
+            {/*Render Props Pattern*/}
+            <ErrorMessage name={'email'}>
+              {
+                (errorMessage) => <div className='error'> {errorMessage} </div>
+              }
+            </ErrorMessage>
 
             <label htmlFor="channel">Channel</label>
             <Field type="text" id="channel" name="channel" placeholder="Enter channel"/>
@@ -51,7 +62,6 @@ export const YouTubeForm = () => {
               {
                 (props) => {
                   const {field, form, meta} = props;
-                  console.log('Render props', props);
                   return (
                     <div>
                       <input type="text" id = 'address' {...field}/>
@@ -62,6 +72,22 @@ export const YouTubeForm = () => {
               }
             </Field>
             <ErrorMessage name={'address'}/>
+
+            <label htmlFor="facebook">Facebook Profile</label>
+            <Field type="text" id="facebook" name="social.facebook" placeholder="Enter facebook url"/>
+            <ErrorMessage name={'facebook'}/>
+
+            <label htmlFor="twitter">Twitter Profile</label>
+            <Field type="text" id="twitter" name="social.twitter" placeholder="Enter twitter url"/>
+            <ErrorMessage name={'twitter'}/>
+
+            <label htmlFor="primaryPh">Primary Phone Number</label>
+            <Field type="text" id="primaryPh" name="phoneNumbers[0]" placeholder="Enter Primary Phone"/>
+            <ErrorMessage name={'primaryPh'}/>
+
+            <label htmlFor="secondaryPh">Secondary Phone Number</label>
+            <Field type="text" id="secondaryPh" name="phoneNumbers[1]" placeholder="Enter Secondary Phone"/>
+            <ErrorMessage name={'secondaryPh'}/>
 
           </div>
           <button type="submit">Submit</button>
