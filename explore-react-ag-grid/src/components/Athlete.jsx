@@ -4,6 +4,7 @@ import 'ag-grid-enterprise';
 import {AllEnterpriseModule} from "ag-grid-enterprise";
 import {AllCommunityModule, ModuleRegistry} from "ag-grid-community";
 import {CellRenderer} from "./CellRenderer.jsx";
+import {CellRendererSelector} from "./CellRendererSelector.jsx";
 // Register AG Grid modules
 ModuleRegistry.registerModules([AllCommunityModule, AllEnterpriseModule]);
 
@@ -14,10 +15,22 @@ export const Athlete = () => {
   const [rowData, setRowData] = useState();
 
   const [colDefs, setColDefs] = useState([
-    {field: 'athlete', cellRenderer: CellRenderer},
-    {field: 'age'},
-    {field: 'country'},
-    {field: 'year'},
+    {
+      field: 'athlete',
+      cellRenderer: CellRenderer,
+      cellRendererParams: {
+        buttonText: '='
+      }
+    },
+    {
+      field: 'age',
+      cellRenderer: CellRenderer,
+      cellRendererParams: {
+        buttonText: '#'
+      }
+    },
+    {field: 'country', cellRenderer: props => <><b>Country is :</b>{props.value}</>},
+    {field: 'year', cellRendererSelector: CellRendererSelector},
     {field: 'date'},
     {field: 'sport'},
     {field: 'gold'},
@@ -42,7 +55,7 @@ export const Athlete = () => {
   }, [])
 
   return (
-    <div className="ag-theme-alpine" style={{ height: '700px', width: '115%' }}>
+    <div className="ag-theme-alpine" style={{ height: '700px', width: '135%' }}>
       <AgGridReact ref={gridRef}
                    rowData={rowData}
                    animateRows={true}
