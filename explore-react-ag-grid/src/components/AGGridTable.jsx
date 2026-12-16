@@ -2,9 +2,10 @@ import React, { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { MakeCellComponent } from "./MakeCellComponent.jsx";
-
+import 'ag-grid-enterprise';
+import {AllEnterpriseModule} from "ag-grid-enterprise";
 // Register AG Grid modules
-ModuleRegistry.registerModules([AllCommunityModule]);
+ModuleRegistry.registerModules([AllCommunityModule, AllEnterpriseModule]);
 
 export const AGGridTable = () => {
 
@@ -43,11 +44,12 @@ export const AGGridTable = () => {
     editable: true,
     filter: true,
     sortable: true,
-    floatingFilter: true
+    floatingFilter: true,
+    enableRowGroup: true
   }), []);
 
   const rowClassRules = useMemo(() => ({
-    'red-row': props => props.data.make === 'Toyota'
+    'red-row': props => props.data?.make === 'Toyota'
   }), []);
 
   // Column Definitions
@@ -68,9 +70,12 @@ export const AGGridTable = () => {
     {
       field: "price",
       headerName: "Price",
-      valueFormatter: props => "$ " + props.value.toLocaleString(),
+      valueFormatter: props =>
+        props.value != null
+          ? "$ " + props.value.toLocaleString()
+          : "",
       cellClassRules: {
-        'green-cell' : props => props.value > 30000
+        'green-cell': props => props.value > 30000
       }
     },
     {
@@ -85,9 +90,13 @@ export const AGGridTable = () => {
         rowData={rowData}
         columnDefs={colDefs}
         defaultColDef={defaultColDef}
+        rowGroupPanelShow="always"
         pagination={true}
         paginationPageSize={5}
-        rowSelection={"multiple"} paginationPageSizeSelector={[10, 20]} rowClassRules={rowClassRules}/>
+        paginationPageSizeSelector={[5, 10, 20]}
+        rowSelection={{ mode: "multiRow" }}
+        rowClassRules={rowClassRules}
+      />
     </div>
   );
 };
