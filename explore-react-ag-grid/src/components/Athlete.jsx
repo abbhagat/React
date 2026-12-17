@@ -5,6 +5,7 @@ import {AllEnterpriseModule} from "ag-grid-enterprise";
 import {AllCommunityModule, ModuleRegistry} from "ag-grid-community";
 import {CellRenderer} from "./CellRenderer.jsx";
 import {CellRendererSelector} from "./CellRendererSelector.jsx";
+import {WastedRenderer} from "./WastedRenderer.jsx";
 // Register AG Grid modules
 ModuleRegistry.registerModules([AllCommunityModule, AllEnterpriseModule]);
 
@@ -20,6 +21,11 @@ export const Athlete = () => {
       cellRenderer: CellRenderer,
       cellRendererParams: {
         buttonText: '='
+      },
+      filter: 'agTextColumnFilter',
+      filterParams: {
+        debounceMs: 2000,
+        buttons: ['apply', 'clear', 'cancel', 'reset']
       }
     },
     {
@@ -27,16 +33,34 @@ export const Athlete = () => {
       cellRenderer: CellRenderer,
       cellRendererParams: {
         buttonText: '#'
+      },
+      filter: 'agNumberColumnFilter',
+      filterParams: {
+        debounceMs: 2000,
+        buttons: ['apply', 'clear', 'cancel', 'reset']
       }
     },
-    {field: 'country', cellRenderer: props => <><b>Country is :</b>{props.value}</>},
-    {field: 'year', cellRendererSelector: CellRendererSelector},
-    {field: 'date'},
-    {field: 'sport'},
-    {field: 'gold'},
-    {field: 'silver'},
-    {field: 'bronze'},
-    {field: 'total'}
+    {
+      field: 'country',
+      cellRenderer: props => <><b>Country is :</b>{props.value}</>
+    },
+    {
+      field: 'year',
+      cellRendererSelector: CellRendererSelector
+    },
+    {
+      field: 'date',
+      filter: 'agDateColumnFilter',
+      filterParams: {
+        debounceMs: 2000,
+        buttons: ['apply', 'clear', 'cancel', 'reset']
+      }
+    }
+    // {field: 'sport'},
+    // {field: 'gold'},
+    // {field: 'silver'},
+    // {field: 'bronze'},
+    // {field: 'total'}
   ]);
 
   const defaultColDef = useMemo(() => ({
@@ -45,7 +69,8 @@ export const Athlete = () => {
     filter: true,
     sortable: true,
     floatingFilter: true,
-    enableRowGroup: true
+    enableRowGroup: true,
+    cellRenderer: WastedRenderer
   }), []);
 
   useEffect(() => {
@@ -55,7 +80,7 @@ export const Athlete = () => {
   }, [])
 
   return (
-    <div className="ag-theme-alpine" style={{ height: '700px', width: '135%' }}>
+    <div className="ag-theme-alpine" style={{ height: '500px', width: '100%' }}>
       <AgGridReact ref={gridRef}
                    rowData={rowData}
                    animateRows={true}
